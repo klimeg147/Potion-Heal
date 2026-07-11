@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://gjtokrifllby"]
+
+[ext_resource type="Script" uid="uid://be3kqb17oh37c" path="res://game_ui.gd" id="1_ue6oa"]
+[ext_resource type="Script" uid="uid://cfnecqens00il" path="res://base_layout.gd" id="2_mj8uy"]
+[ext_resource type="PackedScene" uid="uid://c1l0s65orsbgk" path="res://inventory_slot.tscn" id="2_oaw30"]
+
+[node name="GameUI" type="CanvasLayer" unique_id=1414146881]
+script = ExtResource("1_ue6oa")
+
+[node name="BaseLayout" type="Control" parent="." unique_id=1585892659]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_mj8uy")
+
+[node name="InventoryManager" type="HBoxContainer" parent="BaseLayout" unique_id=1833738842]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 20.0
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="HotbarGrid" type="GridContainer" parent="BaseLayout/InventoryManager" unique_id=1666466250]
+layout_mode = 2
+
+[node name="MainInventoryGrid" type="GridContainer" parent="BaseLayout/InventoryManager" unique_id=610756365]
+layout_mode = 2
+columns = 2
+
+[node name="Cauldron" type="TextureButton" parent="BaseLayout" unique_id=265714853]
+layout_mode = 0
+offset_left = 781.0
+offset_top = 251.0
+offset_right = 1165.0
+offset_bottom = 635.0
+mouse_filter = 2
+
+[node name="VialSlot" parent="BaseLayout" unique_id=79316882 instance=ExtResource("2_oaw30")]
+layout_mode = 0
+offset_left = 1227.0
+offset_top = 524.0
+offset_right = 1355.0
+offset_bottom = 652.0
+
+[node name="CraftButton" type="Button" parent="BaseLayout" unique_id=821096706]
+layout_mode = 0
+offset_left = 910.0
+offset_top = 719.0
+offset_right = 1038.0
+offset_bottom = 783.0
+text = "ВАРИТЬ"

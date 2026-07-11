@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c1l0s65orsbgk"]
+
+[ext_resource type="Script" uid="uid://c6oqg874bk5ti" path="res://inventory_slot.gd" id="1_42eed"]
+
+[node name="InventorySlot" type="Control" unique_id=79316882]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 128.0
+script = ExtResource("1_42eed")
+
+[node name="ItemIcon" type="TextureRect" parent="." unique_id=408056801]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=459071567]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+vertical_alignment = 1

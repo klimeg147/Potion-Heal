@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dsvwxwspy1q6a"]
+
+[ext_resource type="Texture2D" uid="uid://ckw6eeto26lwa" path="res://icon.svg" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://y34hggjtm8nl" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
+radius = 56.648037
+
+[node name="Player" type="CharacterBody2D" unique_id=1653251671]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_onrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2109640533]
+shape = SubResource("CircleShape2D_4kxuq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=931475736]
+texture = ExtResource("1_4flbx")
+
+[node name="InteractionPivot" type="Node2D" parent="." unique_id=1098917559]
+
+[node name="InteractionRay" type="RayCast2D" parent="InteractionPivot" unique_id=1966869975]
+target_position = Vector2(0, 128)
+collision_mask = 4
+collide_with_areas = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=420677341]
+limit_left = -1000
+limit_top = -1000
+limit_right = 1920
+limit_bottom = 1080
+position_smoothing_enabled = true

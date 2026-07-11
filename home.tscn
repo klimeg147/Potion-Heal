@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b6oinrpjrvfm1"]
+
+[ext_resource type="PackedScene" uid="uid://dsvwxwspy1q6a" path="res://player.tscn" id="1_tt30a"]
+[ext_resource type="Script" uid="uid://ifqslb1evqum" path="res://table_on_floor.gd" id="2_1ey7h"]
+[ext_resource type="PackedScene" uid="uid://bqpfaa84org5w" path="res://door.tscn" id="2_2ayvv"]
+[ext_resource type="PackedScene" uid="uid://gjtokrifllby" path="res://game_ui.tscn" id="3_o1ld7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mti6b"]
+size = Vector2(128, 128)
+
+[node name="Home" type="Node2D" unique_id=2078963281]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=648516421]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.20516211, 0.6539929, 0.6654196, 1)
+
+[node name="TableOnFloor" type="StaticBody2D" parent="." unique_id=429104015]
+position = Vector2(1636, 255)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_1ey7h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TableOnFloor" unique_id=378724705]
+shape = SubResource("RectangleShape2D_mti6b")
+debug_color = Color(0.9411765, 0.21568628, 0.2784314, 0.91764706)
+
+[node name="DoorToCity" parent="." unique_id=1127648458 instance=ExtResource("2_2ayvv")]
+position = Vector2(968, 1046)
+target_scene_path = "uid://dp12dmwxoe32c"
+target_spawn_point_name = "SpawnFromHome"
+
+[node name="SpawnFromCity" type="Marker2D" parent="." unique_id=1761582475]
+position = Vector2(966, 1105)
+
+[node name="Player" parent="." unique_id=1653251671 instance=ExtResource("1_tt30a")]
+position = Vector2(946, 546)
+
+[node name="GameUI" parent="." unique_id=1414146881 instance=ExtResource("3_o1ld7")]

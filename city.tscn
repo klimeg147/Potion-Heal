@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dp12dmwxoe32c"]
+
+[ext_resource type="PackedScene" uid="uid://dsvwxwspy1q6a" path="res://player.tscn" id="1_hpa3k"]
+[ext_resource type="PackedScene" uid="uid://bqpfaa84org5w" path="res://door.tscn" id="1_o3tkm"]
+[ext_resource type="PackedScene" uid="uid://gjtokrifllby" path="res://game_ui.tscn" id="2_m7k8b"]
+
+[node name="City" type="Node2D" unique_id=120615844]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2084653222]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="DoorToHome" parent="." unique_id=1127648458 instance=ExtResource("1_o3tkm")]
+position = Vector2(552, -47)
+target_scene_path = "uid://b6oinrpjrvfm1"
+target_spawn_point_name = "SpawnFromCity"
+
+[node name="SpawnFromHome" type="Marker2D" parent="." unique_id=1433744786]
+position = Vector2(552, 19)
+
+[node name="Player" parent="." unique_id=1653251671 instance=ExtResource("1_hpa3k")]
+position = Vector2(989, 232)
+
+[node name="GameUI" parent="." unique_id=1414146881 instance=ExtResource("2_m7k8b")]
